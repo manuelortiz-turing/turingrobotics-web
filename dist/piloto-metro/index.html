@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta Piloto Chispazos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: manual de marca Turing Robotics — cabecera obsidiana con logo blanco, índice lateral, secciones numeradas en cobalto, sistema monocromo */
+:root {
+  --bg: #ffffff;          /* blanco */
+  --ink: #000000;         /* obsidiana */
+  --surface: #f5f5f5;
+  --panel: #ededed;
+  --graphite: #1a1a1a;    /* grafito */
+  --steel: #7a7a7a;       /* acero */
+  --muted: #5c5c5c;
+  --line: #dcdcdc;
+  --cobalt: #0047ab;      /* único acento */
+  --cobalt-soft: #e6eef8;
+  --head: #000000;
+  --head-ink: #ffffff;
+  --head-muted: #b3b3b3;
+  --logo-filter: none;
+  --font: "Poppins", Arial, "Segoe UI", sans-serif;
+  --code: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000; --ink: #ffffff; --surface: #111111; --panel: #1a1a1a; --graphite: #e6e6e6; --steel: #9a9a9a;
+    --muted: #a8a8a8; --line: #2a2a2a; --cobalt: #6a9be3; --cobalt-soft: #0d2140;
+    --head: #0a0a0a; --head-ink: #ffffff; --head-muted: #a8a8a8; --logo-filter: invert(1); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000; --ink: #ffffff; --surface: #111111; --panel: #1a1a1a; --graphite: #e6e6e6; --steel: #9a9a9a;
+  --muted: #a8a8a8; --line: #2a2a2a; --cobalt: #6a9be3; --cobalt-soft: #0d2140;
+  --head: #0a0a0a; --head-ink: #ffffff; --head-muted: #a8a8a8; --logo-filter: invert(1); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--cobalt); }
+a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.inner { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+code { font-family: var(--code); font-size: 0.88em; }
+
+/* Cabecera obsidiana */
+.head {
+  background: var(--head); color: var(--head-ink);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 28px); padding-bottom: 48px;
+}
+.head .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-bottom: 40px; }
+.head .bar img { height: 34px; width: auto; filter: invert(1); }
+.head .bar .label { color: var(--head-muted); }
+.head .grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+.head .copy { display: grid; gap: 18px; min-width: 0; }
+.head .kicker { color: #6a9be3; }
+.head h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); letter-spacing: -0.01em; }
+.head p.lead { color: var(--head-muted); font-size: 1.05rem; max-width: 54ch; font-weight: 300; }
+.partners { display: flex; flex-wrap: wrap; gap: 8px; }
+.partners span { border: 1px solid #3a3a3a; border-radius: 999px; padding: 5px 14px; font-size: 0.82rem; color: var(--head-ink); }
+.scheme { border: 1px solid #2a2a2a; border-radius: 6px; padding: 14px; min-width: 0; }
+.scheme svg { display: block; width: 100%; height: auto; }
+.scheme figcaption { font-size: 0.78rem; color: var(--head-muted); margin-top: 6px; }
+
+/* Cuerpo */
+.body { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 48px; padding-block: 48px 64px; }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); align-self: start; display: grid; gap: 1px; font-size: 0.86rem; }
+nav.toc .label { color: var(--steel); margin-bottom: 10px; }
+nav.toc a { color: var(--muted); text-decoration: none; padding: 5px 10px; border-radius: 4px; display: grid; grid-template-columns: 28px minmax(0, 1fr); }
+nav.toc a span { color: var(--cobalt); font-weight: 600; font-size: 0.78rem; padding-top: 1px; }
+nav.toc a:hover { background: var(--surface); color: var(--ink); }
+nav.toc a.key { color: var(--ink); font-weight: 600; }
+main { display: grid; gap: 64px; min-width: 0; }
+
+section { display: grid; gap: 18px; min-width: 0; scroll-margin-top: 24px; }
+.sec-head { display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 18px; }
+.sec-head .num { color: var(--cobalt); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; }
+.sec-head h2 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
+h3 { font-size: 1.02rem; font-weight: 600; margin-top: 6px; }
+.prose { max-width: 70ch; }
+div.prose { display: grid; gap: 12px; }
+.note { color: var(--muted); font-size: 0.88rem; max-width: 72ch; }
+ul.clean { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 72ch; }
+
+/* Cifras clave */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 6px; }
+.kpi { padding: 16px; display: grid; gap: 2px; min-width: 0; }
+.kpi + .kpi { border-left: 1px solid var(--line); }
+.kpi .v { font-size: 1.45rem; font-weight: 700; color: var(--cobalt); line-height: 1.15; }
+.kpi .k { font-size: 0.82rem; color: var(--muted); }
+
+/* Alianza */
+.partners-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.party { border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.party .label { color: var(--steel); }
+.party h3 { margin: 0; font-size: 1.1rem; }
+.party ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 0.9rem; }
+.phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.phase { padding: 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.phase + .phase { border-left: 1px solid var(--line); }
+.phase .label { color: var(--cobalt); }
+.phase b { font-weight: 600; }
+.phase span { font-size: 0.88rem; color: var(--muted); }
+.phase.now { background: var(--surface); }
+.phases.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.status { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--cobalt); color: var(--cobalt); justify-self: start; }
+.outcomes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.outcome { background: var(--head); color: var(--head-ink); border-radius: 6px; padding: 20px; display: grid; gap: 8px; min-width: 0; }
+.outcome .label { color: #6a9be3; }
+.outcome h3 { margin: 0; font-size: 1.15rem; }
+.outcome p { color: var(--head-muted); font-size: 0.92rem; }
+
+/* Tablas */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+table.wide { min-width: 620px; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); background: var(--surface); }
+tr:last-child td { border-bottom: 0; }
+td.n { white-space: nowrap; font-weight: 500; }
+td b { font-weight: 600; }
+.k { color: var(--cobalt); font-weight: 600; }
+
+/* Flujo */
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.step { border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: grid; gap: 6px; align-content: start; position: relative; min-width: 0; }
+.step b { font-weight: 600; font-size: 0.95rem; }
+.step span { font-size: 0.84rem; color: var(--muted); }
+.step.key { border-color: var(--cobalt); }
+.step.key b { color: var(--cobalt); }
+.step:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--steel); background: var(--bg); line-height: 1; }
+
+blockquote { margin: 0; padding: 14px 18px; border-left: 3px solid var(--cobalt); background: var(--surface); max-width: 72ch; }
+blockquote p { font-size: 0.95rem; font-style: italic; }
+.callout { padding: 14px 16px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); display: grid; gap: 4px; max-width: 72ch; }
+.callout .label { color: var(--cobalt); }
+.formula { font-size: 1.1rem; font-weight: 600; border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; justify-self: start; }
+
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+figure { margin: 0; }
+.fig { border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: grid; gap: 8px; min-width: 0; }
+.fig svg, .fig img { display: block; width: 100%; height: auto; }
+.fig figcaption { font-size: 0.82rem; color: var(--muted); }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+video.demo { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 4px; background: #000; }
+.gallery img { aspect-ratio: 16 / 10; object-fit: contain; background: var(--surface); border-radius: 4px; }
+
+.tag { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--steel); color: var(--muted); white-space: nowrap; margin-right: 6px; }
+.tag.yes { border-color: var(--cobalt); color: var(--cobalt); }
+
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 10px; max-width: 72ch; }
+ol.steps li { counter-increment: n; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; }
+ol.steps li::before { content: counter(n, decimal-leading-zero); color: var(--cobalt); font-weight: 700; font-size: 0.85rem; padding-top: 1px; }
+ol.refs { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: 80ch; font-size: 0.9rem; }
+ol.refs a { word-break: break-word; }
+
+footer.foot { background: var(--head); color: var(--head-muted); }
+footer.foot .inner { padding-block: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.82rem; }
+footer.foot img { height: 26px; width: auto; filter: invert(1); }
+
+/* SVG */
+.s-wire { stroke: #ffffff; stroke-width: 2.5; fill: none; }
+.s-line { stroke: #7a7a7a; stroke-width: 2; fill: none; }
+.s-roof { fill: #1a1a1a; stroke: #7a7a7a; stroke-width: 1.2; }
+.s-cam { fill: #ffffff; }
+.s-ray { stroke: #6a9be3; stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+.s-spark { fill: #6a9be3; }
+.s-txt { fill: #ffffff; font-family: var(--font); font-size: 13px; }
+.s-txt-m { fill: #9a9a9a; font-family: var(--font); font-size: 11.5px; }
+.g-line { stroke: var(--steel); stroke-width: 1.5; fill: none; }
+.g-dim { stroke: var(--cobalt); stroke-width: 1.5; fill: none; }
+.g-ray { stroke: var(--cobalt); stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+.g-fill { fill: var(--panel); stroke: var(--steel); stroke-width: 1.2; }
+.g-cam { fill: var(--ink); }
+.g-pt { fill: var(--cobalt); }
+.g-txt { fill: var(--ink); font-family: var(--font); font-size: 13px; }
+.g-txt-a { fill: var(--cobalt); font-family: var(--font); font-size: 14px; font-weight: 600; }
+
+@media (max-width: 960px) {
+  .body { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  nav.toc { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  nav.toc .label { grid-column: 1 / -1; }
+  .head .grid, .two, .outcomes { grid-template-columns: minmax(0, 1fr); }
+  .flow, .partners-grid { grid-template-columns: minmax(0, 1fr); }
+  .step:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -15px; transform: translateX(-50%); }
+  .phases, .phases.five { grid-template-columns: minmax(0, 1fr); }
+  .phase + .phase { border-left: 0; border-top: 1px solid var(--line); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(3) { border-left: 0; }
+  .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .gallery { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<header class="head">
+  <div class="inner">
+    <div class="bar">
+      <img src="img/logo.svg" alt="Turing Robotics">
+      <span class="label">Confidencial · Propuesta de prueba piloto · Diciembre 2026</span>
+    </div>
+    <div class="grid">
+      <div class="copy">
+        <span class="label kicker">Visión artificial para infraestructura ferroviaria</span>
+        <h1>Detección de chispazos pantógrafo–catenaria</h1>
+        <p class="lead">Proponemos probar en el Metro de Medellín un dispositivo a bordo que detecta y graba el instante exacto en que el pantógrafo pierde contacto con el hilo de la catenaria. Con los resultados del piloto, la Universidad, el Metro y Turing Robotics ajustan y mejoran el sistema para desarrollar en conjunto el producto.</p>
+        <span class="label" style="color:var(--head-muted)">Alianza propuesta</span>
+        <div class="partners"><span>Universidad EIA</span><span>Metro de Medellín</span><span>Turing Robotics</span></div>
+      </div>
+      <figure class="scheme">
+        <svg viewBox="0 0 440 260" role="img" aria-label="Esquema: cámara en el techo del tren apuntando al punto de contacto entre pantógrafo e hilo de la catenaria">
+          <line class="s-wire" x1="10" y1="40" x2="430" y2="40"/>
+          <text class="s-txt-m" x="14" y="30">hilo de contacto</text>
+          <path class="s-line" d="M300 40 L270 120 L300 200 M300 40 L330 120 L300 200"/>
+          <line class="s-line" x1="268" y1="40" x2="332" y2="40"/>
+          <rect class="s-roof" x="10" y="200" width="420" height="40" rx="3"/>
+          <text class="s-txt-m" x="18" y="225">techo del tren</text>
+          <text class="s-txt-m" x="340" y="125">pantógrafo</text>
+          <rect class="s-cam" x="110" y="184" width="30" height="16" rx="3" transform="rotate(-38 125 192)"/>
+          <line class="s-ray" x1="130" y1="186" x2="296" y2="46"/>
+          <path class="s-line" d="M175 186 A50 50 0 0 0 166 160"/>
+          <text class="s-txt" x="182" y="176">θ</text>
+          <circle class="s-spark" cx="300" cy="40" r="7"/>
+          <path d="M300 40 l-14 -16 M300 40 l15 -15 M300 40 l-2 -20 M300 40 l18 4 M300 40 l-18 5" stroke="#6a9be3" stroke-width="2"/>
+          <text class="s-txt" x="315" y="68">arco</text>
+        </svg>
+        <figcaption>Montaje a bordo: la cámara viaja con el pantógrafo y apunta al punto de contacto.</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<div class="inner body">
+  <nav class="toc" aria-label="Contenido">
+    <span class="label">Contenido</span>
+    <a href="#resumen"><span>01</span>Resumen</a>
+    <a href="#problema"><span>02</span>Problema</a>
+    <a href="#propuesta"><span>03</span>Propuesta técnica</a>
+    <a href="#alianza" class="key"><span>04</span>Alianza y piloto</a>
+    <a href="#estado-arte"><span>05</span>Estado del arte</a>
+    <a href="#arquitectura"><span>06</span>Arquitectura</a>
+    <a href="#calculos"><span>07</span>Cámara y cálculos</a>
+    <a href="#banco" class="key"><span>08</span>Prototipo</a>
+    <a href="#riesgos"><span>09</span>Riesgos</a>
+    <a href="#contacto"><span>10</span>Contacto</a>
+  </nav>
+
+  <main>
+    <section id="resumen">
+      <div class="sec-head"><span class="num">01</span><h2>Resumen</h2></div>
+      <div class="prose">
+        <p>Hoy existen sistemas que detectan arcos con sensores, sin imagen, y otros que inspeccionan el pantógrafo con cámara para medir desgaste o geometría. Ninguno captura de forma específica la <b>evidencia visual del instante</b> en que ocurre el chispazo o el despegue.</p>
+        <p>La propuesta combina las dos cosas en un dispositivo a bordo, y plantea validarlo con una <b>prueba piloto en el Metro de Medellín</b>, en alianza entre la Universidad EIA, el Metro y Turing Robotics.</p>
+        <p><b>Turing Robotics</b> ya tiene un <b>prototipo de software</b> que detecta automáticamente, en video tomado desde el techo del tren, la cabeza del pantógrafo y el cable de contacto. Ya va en su segunda versión. En pruebas con imágenes que el sistema no había visto, de cuatro fuentes de video y varios sistemas ferroviarios:</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="v">94–100%</span><span class="k">Pantógrafos encontrados</span></div>
+        <div class="kpi"><span class="v">67%</span><span class="k">Cable de contacto, en mejora a contraluz</span></div>
+        <div class="kpi"><span class="v">~100</span><span class="k">Cuadros por segundo en un portátil</span></div>
+        <div class="kpi"><span class="v">Versión 2</span><span class="k">Lista para ajustar con video del Metro</span></div>
+      </div>
+    </section>
+
+    <section id="problema">
+      <div class="sec-head"><span class="num">02</span><h2>Problema</h2></div>
+      <ul class="clean">
+        <li>La interacción pantógrafo–catenaria es crítica para la alimentación eléctrica del tren.</li>
+        <li>Cuando se pierde el contacto aparece un <b>arco eléctrico</b>: desgasta el frotador y el hilo, genera interferencia electromagnética y puede indicar defectos en la catenaria, como desalineación, puntos duros o problemas de tensión mecánica.</li>
+        <li>Los arcos duran <b>pocos milisegundos</b>, son difíciles de registrar y de localizar a lo largo del recorrido.</li>
+        <li>Sin evidencia visual cuesta diagnosticar la causa y el lugar del problema.</li>
+      </ul>
+    </section>
+
+    <section id="propuesta">
+      <div class="sec-head"><span class="num">03</span><h2>Propuesta técnica</h2></div>
+      <div class="flow">
+        <div class="step"><b>Captura</b><span>Cámara de alta velocidad con obturador global, en el techo, apuntando al contacto frotador–hilo.</span></div>
+        <div class="step"><b>Iluminación IR</b><span>Iluminador propio para operar de día y de noche. El cobre refleja bien el IR.</span></div>
+        <div class="step key"><b>Detección</b><span>Procesamiento en tiempo real que identifica el destello y dispara el registro.</span></div>
+        <div class="step"><b>Buffer circular</b><span>Se guardan unos segundos antes y después del evento, no video continuo.</span></div>
+        <div class="step"><b>Registro</b><span>Clip con marca de tiempo y ubicación GPS o kilometraje.</span></div>
+      </div>
+    </section>
+
+    <section id="alianza">
+      <div class="sec-head"><span class="num">04</span><h2>Alianza y prueba piloto</h2></div>
+      <p class="prose">El objetivo inmediato es probar el dispositivo en condiciones reales de operación del Metro. Cada parte aporta lo que mejor sabe hacer.</p>
+      <div class="partners-grid">
+        <div class="party">
+          <span class="label">Investigación</span>
+          <h3>Universidad EIA</h3>
+          <ul>
+            <li>Acompañamiento en el piloto y las pruebas</li>
+          </ul>
+        </div>
+        <div class="party">
+          <span class="label">Operación</span>
+          <h3>Metro de Medellín</h3>
+          <ul>
+            <li>Conocimiento del sistema pantógrafo–catenaria</li>
+            <li>Acceso a un tren para la prueba y acompañamiento de seguridad</li>
+          </ul>
+        </div>
+        <div class="party">
+          <span class="label">Ingeniería de producto</span>
+          <h3>Turing Robotics</h3>
+          <ul>
+            <li>Prototipo de software de detección, ya desarrollado</li>
+            <li>Diseño y fabricación del dispositivo a bordo</li>
+            <li>Integración de cámara, procesamiento y GPS</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Siguiente fase con el Metro</h3>
+      <p class="prose">Hoy el prototipo de software de Turing Robotics ya detecta el pantógrafo y el cable sobre video de otros sistemas ferroviarios (ver sección 08). Para llevarlo a la catenaria del Metro de Medellín proponemos una fase de ajuste y validación en conjunto:</p>
+      <div class="phases five">
+        <div class="phase"><span class="label">Paso 1</span><b>Grabación</b><span>Video en la operación del Metro, con una cámara en el techo de un tren, de día y de noche.</span></div>
+        <div class="phase"><span class="label">Paso 2</span><b>Ajuste</b><span>Ajuste del sistema con ese video, para que reconozca el pantógrafo y la catenaria propios del Metro.</span></div>
+        <div class="phase"><span class="label">Paso 3</span><b>Medición</b><span>Punto de contacto y descentramiento del cable sobre el frotador a lo largo de la línea.</span></div>
+        <div class="phase"><span class="label">Paso 4</span><b>Validación</b><span>Con el equipo de mantenimiento, comparando los resultados con sus inspecciones actuales.</span></div>
+        <div class="phase"><span class="label">Paso 5</span><b>Prueba a bordo</b><span>En un equipo embebido alimentado con la energía del tren, procesando el video en tiempo real.</span></div>
+      </div>
+
+      <h3>Lo que necesitamos del Metro</h3>
+      <ul class="clean">
+        <li>Autorización para instalar una cámara en un tren y ventanas de grabación</li>
+        <li>Los criterios y tolerancias de inspección de la catenaria que usa mantenimiento</li>
+        <li>Un contacto técnico para la validación de resultados</li>
+      </ul>
+
+      <h3>Resultado esperado</h3>
+      <div class="outcomes" style="grid-template-columns: minmax(0, 1fr)">
+        <div class="outcome"><span class="label">Objetivo del piloto</span><h3>Un producto desarrollado en conjunto</h3><p>Los resultados del piloto se usan para ajustar y mejorar el sistema con datos reales del Metro, y desarrollar entre la Universidad, el Metro y Turing Robotics un equipo instalable para monitorear la catenaria durante la operación.</p></div>
+      </div>
+    </section>
+
+    <section id="estado-arte">
+      <div class="sec-head"><span class="num">05</span><h2>Estado del arte</h2></div>
+      <div class="table-scroll">
+        <table class="wide">
+          <thead><tr><th>Familia</th><th>Qué hace</th><th>Limitación frente a la propuesta</th></tr></thead>
+          <tbody>
+            <tr><td><b>Sensores de contacto directo</b><br>acelerómetros, celdas de carga</td><td>Miden la fuerza de contacto</td><td>Alteran la dinámica del pantógrafo, son costosos y no dan imagen</td></tr>
+            <tr><td><b>Láser de triangulación</b></td><td>Posición del hilo con precisión submilimétrica</td><td>No capturan el evento visual</td></tr>
+            <tr><td><b>Detección óptica o UV de arcos</b></td><td>Detectan la emisión de luz del arco</td><td>Señal sin imagen de contexto</td></tr>
+            <tr><td><b>Visión artificial de medición continua</b></td><td>Posición del hilo, desgaste del frotador, estimación de fuerza</td><td>No está orientada al instante del chispazo</td></tr>
+            <tr><td><b>Modelos predictivos</b></td><td>Estiman el riesgo a partir de datos</td><td>No generan evidencia directa</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><span class="label">Conclusión</span><p>Riesgo tecnológico <b>medio-bajo</b>: hay antecedentes sólidos de cada parte por separado. La combinación propuesta es diferenciadora.</p></div>
+    </section>
+
+    <section id="arquitectura">
+      <div class="sec-head"><span class="num">06</span><h2>Arquitectura técnica del equipo final</h2></div>
+      <p class="note">Especificaciones de referencia del mercado de visión artificial industrial. La selección de modelos concretos se hace en la fase de prototipo.</p>
+      <div class="table-scroll">
+        <table class="wide">
+          <thead><tr><th>Componente</th><th>Especificación de referencia</th></tr></thead>
+          <tbody>
+            <tr><td><b>Cámara</b></td><td>Industrial, obturador global, <span class="k">500–1000 fps</span>, 1–2 MP, monocromo, exposición de ~100–500 µs</td></tr>
+            <tr><td><b>Interfaz de datos</b></td><td>USB3 Vision, 10GigE Vision o CoaXPress. El GigE de 1 Gbps no alcanza: 500 fps a 1–2 MP son <span class="k">~4–8 Gbps</span></td></tr>
+            <tr><td><b>Iluminación</b></td><td>Iluminador IR dedicado (p. ej. 850 nm) con filtro IR en la cámara</td></tr>
+            <tr><td><b>Procesamiento</b></td><td>Unidad embarcada en tiempo real, 5–30 TOPS, 4–16 GB de RAM, latencia &lt; 10 ms, Linux embebido. El método (umbral de brillo o red neuronal) se define en el prototipo</td></tr>
+            <tr><td><b>Almacenamiento</b></td><td>SSD industrial con buffer circular</td></tr>
+            <tr><td><b>Carcasa</b></td><td>IP65–IP67, blindaje EMI, rango de temperatura industrial</td></tr>
+            <tr><td><b>Fijación</b></td><td>Soporte rígido antivibración en el techo, orientado al punto de contacto</td></tr>
+            <tr><td><b>Alimentación</b></td><td>Energía del sistema eléctrico del tren, a través de una fuente aislada</td></tr>
+            <tr><td><b>Salida</b></td><td>Evento con marca de tiempo y ubicación</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Condiciones reales de operación</h3>
+      <ul class="clean">
+        <li>Desenfoque por movimiento y vibración del tren</li>
+        <li>Clima: lluvia, sol directo, contraluz</li>
+        <li>Suciedad del lente</li>
+        <li>Interferencia electromagnética por la cercanía a la catenaria</li>
+      </ul>
+    </section>
+
+    <section id="calculos">
+      <div class="sec-head"><span class="num">07</span><h2>Selección de cámara y cálculos</h2></div>
+      <div class="two">
+        <div style="display:grid; gap:14px; min-width:0">
+          <p class="prose">A bordo, la cámara se mueve junto con el pantógrafo. El movimiento relativo es pequeño: el zigzag lateral del hilo (±20–30 cm) y la vibración vertical. Por eso la velocidad del tren (~80 km/h ≈ 22.2 m/s) no condiciona directamente la tasa de captura.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>fps</th><th>Tiempo entre imágenes</th></tr></thead>
+              <tbody>
+                <tr><td class="n">120</td><td class="n">~8.3 ms</td></tr>
+                <tr><td class="n">500</td><td class="n k">2 ms</td></tr>
+                <tr><td class="n">1000</td><td class="n">1 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="callout"><span class="label">Cámara fija en la vía · descartada</span><p>A 22 m/s el tren avanza ~44 mm entre imágenes a 500 fps y el pantógrafo queda en cuadro solo unos 45 ms. Exigiría exposiciones de ~30–50 µs y solo vería un punto de la vía.</p></div>
+      </div>
+      <blockquote><p>Al instalarse a bordo, la cámara se desplaza solidaria con el pantógrafo, por lo que la velocidad del tren no condiciona directamente la tasa de captura; esta queda definida por la duración del evento de arco eléctrico. Una tasa de 500 fps (2 ms entre imágenes) se considera suficiente, con 1000 fps como margen de seguridad.</p></blockquote>
+      <p class="note">Pendiente: respaldar la duración típica del arco con una referencia.</p>
+
+      <h3>Ángulo de montaje en el techo</h3>
+      <div class="two">
+        <figure class="fig">
+          <svg viewBox="0 0 420 250" role="img" aria-label="Geometría del ángulo de montaje con altura h, distancia d y ángulo theta">
+            <rect class="g-fill" x="10" y="210" width="400" height="26" rx="3"/>
+            <line class="g-line" x1="10" y1="30" x2="410" y2="30"/>
+            <rect class="g-cam" x="48" y="196" width="26" height="14" rx="2"/>
+            <circle class="g-pt" cx="330" cy="30" r="6"/>
+            <line class="g-ray" x1="70" y1="200" x2="326" y2="34"/>
+            <line class="g-dim" x1="70" y1="200" x2="330" y2="200"/>
+            <line class="g-dim" x1="350" y1="200" x2="350" y2="30"/>
+            <line class="g-dim" x1="344" y1="30" x2="356" y2="30"/>
+            <line class="g-dim" x1="344" y1="200" x2="356" y2="200"/>
+            <path class="g-line" d="M130 200 A60 60 0 0 0 121 167"/>
+            <text class="g-txt" x="138" y="190">θ</text>
+            <text class="g-txt-a" x="190" y="194">d</text>
+            <text class="g-txt-a" x="360" y="120">h</text>
+            <text class="g-txt" x="236" y="20">punto de contacto</text>
+            <text class="g-txt" x="20" y="230">techo · cámara</text>
+          </svg>
+          <figcaption>h: altura del punto de contacto sobre la cámara. d: distancia horizontal de la cámara al pantógrafo.</figcaption>
+        </figure>
+        <div style="display:grid; gap:12px; min-width:0">
+          <span class="formula">θ = atan(h / d)</span>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>d (h ≈ 1.2 m)</th><th>θ</th></tr></thead>
+              <tbody>
+                <tr><td class="n">1.5 m</td><td class="n">~39°</td></tr>
+                <tr><td class="n">2.0 m</td><td class="n">~31°</td></tr>
+                <tr><td class="n">2.5 m</td><td class="n">~26°</td></tr>
+                <tr><td class="n">3.0 m</td><td class="n">~22°</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <ul class="clean">
+        <li>Rango habitual: <b>20°–35° hacia arriba</b>, con la cámara centrada en el eje del tren.</li>
+        <li>El encuadre debe cubrir al menos 0.8–1 m de ancho en el punto de contacto, por el zigzag del hilo.</li>
+        <li>Usar parasol contra el sol directo y respetar la distancia de aislamiento que defina el Metro.</li>
+        <li><span class="tag">Pendiente</span>Medir la altura real del hilo sobre el techo y los puntos de fijación disponibles.</li>
+      </ul>
+    </section>
+
+    <section id="banco">
+      <div class="sec-head"><span class="num">08</span><h2>Prototipo</h2></div>
+      <p class="prose">El prototipo, desarrollado por <b>Turing Robotics</b>, tiene dos partes: el <b>software de visión</b>, que ya funciona sobre video, y el <b>equipo a bordo</b> que lo ejecutará en el tren.</p>
+
+      <h3>Software de detección</h3>
+      <p class="prose">El sistema toma el video de una cámara instalada en el techo del tren y, cuadro por cuadro, marca dónde están la <b>cabeza del pantógrafo</b> y el <b>cable de contacto</b>. Esa detección es la base para medir después el punto de contacto entre el cable y el frotador, y su desplazamiento lateral a lo largo del recorrido.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Capacidad</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>Detección de la cabeza del pantógrafo</td><td><span class="tag yes">Funcionando</span>validada con distintas cámaras y sistemas</td></tr>
+            <tr><td>Detección del cable de contacto</td><td><span class="tag yes">Funcionando</span>en mejora a contraluz</td></tr>
+            <tr><td>Procesamiento de video en tiempo real</td><td><span class="tag yes">Funcionando</span>~100 cuadros por segundo</td></tr>
+            <tr><td>Punto de contacto y descentramiento</td><td><span class="tag">En desarrollo</span></td></tr>
+            <tr><td>Ajuste a la catenaria del Metro de Medellín</td><td><span class="tag">Requiere video del Metro</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Resultados</h3>
+      <p class="prose">Los resultados se midieron sobre imágenes que el sistema no vio durante su desarrollo, separadas en dos grupos: el video de referencia con cámara de techo y video de otros sistemas ferroviarios. La velocidad es de <b>7 a 15 milisegundos por cuadro</b> en un portátil, unos 100 cuadros por segundo.</p>
+      <div class="table-scroll">
+        <table class="wide">
+          <thead><tr><th>Elemento</th><th>Grupo de prueba</th><th>Lo encuentra</th><th>Acierta cuando lo marca</th><th>Puntaje (mAP50)</th><th>Ajuste de la caja (mAP50-95)</th></tr></thead>
+          <tbody>
+            <tr><td><b>Cabeza del pantógrafo</b></td><td>Otros sistemas (150 imágenes)</td><td class="n k">100%</td><td class="n k">99.7%</td><td class="n k">1.00</td><td class="n k">0.96</td></tr>
+            <tr><td><b>Cabeza del pantógrafo</b></td><td>Video de referencia (50 imágenes)</td><td class="n k">94%</td><td class="n k">98%</td><td class="n k">0.94</td><td class="n">0.70</td></tr>
+            <tr><td><b>Cable de contacto</b></td><td>Video de referencia (50 imágenes)</td><td class="n">67%</td><td class="n">70%</td><td class="n">0.59</td><td class="n">0.39</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Dos versiones del modelo</h3>
+      <p class="prose">El prototipo ya va en su segunda versión. La versión 2 se entrenó con video de varios sistemas ferroviarios y mejoró respecto a la versión 1 sin perder desempeño en ningún caso.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Medida</th><th>Versión 1</th><th>Versión 2</th></tr></thead>
+          <tbody>
+            <tr><td>Ajuste de la caja del pantógrafo en otros sistemas (mAP50-95)</td><td class="n">0.49</td><td class="n k">0.96</td></tr>
+            <tr><td>Detección del cable en el video de referencia (mAP50)</td><td class="n">0.54</td><td class="n k">0.59</td></tr>
+            <tr><td>Detección del pantógrafo en el video de referencia (mAP50)</td><td class="n">0.94</td><td class="n">0.94</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">El cable sigue siendo el elemento más difícil por ser muy delgado, y la detección a contraluz es el principal frente de trabajo.</p>
+
+      <h3>Video de demostración</h3>
+      <figure class="fig">
+        <video class="demo" src="img/demo_3_sistemas.mp4" poster="img/fig4_otros_sistemas.jpg" controls muted playsinline preload="metadata"></video>
+        <figcaption>Demostración del prototipo (versión 2) detectando el pantógrafo y el cable de contacto en tres sistemas ferroviarios.</figcaption>
+      </figure>
+
+      <h3>Ejemplos</h3>
+      <p class="note">En cada par, a la izquierda está la referencia marcada a mano (verde = cable, magenta = pantógrafo) y a la derecha lo que detectó el sistema, con su nivel de confianza.</p>
+      <figure class="fig"><img src="img/fig1_vista_techo.jpg" alt="Cuatro vistas desde la cámara de techo con el pantógrafo y el cable marcados"><figcaption>Figura 1. Vista desde la cámara de techo. El pantógrafo se ve desde abajo, a contraluz, con el cable de contacto pasando sobre el frotador.</figcaption></figure>
+      <figure class="fig"><img src="img/fig2_detecciones.jpg" alt="Comparación entre la referencia marcada a mano y la detección del sistema, casos correctos"><figcaption>Figura 2. Detecciones correctas. El pantógrafo y los tramos de cable sobre el frotador se detectan también con otro ángulo de cámara y con nubes de fondo.</figcaption></figure>
+      <figure class="fig"><img src="img/fig3_en_mejora.jpg" alt="Comparación entre la referencia y la detección del sistema, casos en mejora"><figcaption>Figura 3. Casos en mejora. A la izquierda, el cable cruza el reflejo directo del sol y no se detecta. A la derecha, el sistema detecta un tramo de cable bajo el frotador que la referencia no marcaba.</figcaption></figure>
+      <figure class="fig"><img src="img/fig4_otros_sistemas.jpg" alt="Detección del pantógrafo y del cable en tres sistemas ferroviarios distintos"><figcaption>Figura 4. Detección en otros sistemas ferroviarios (versión 2). Tres sistemas distintos, con otras cámaras, ángulos y fondos. El pantógrafo se detecta con confianza de 0.92 a 0.96 y el cable sobre el frotador también se encuentra.</figcaption></figure>
+      <p class="note">Imágenes de referencia: conjunto público de imágenes ferroviarias, licencia CC BY 4.0. El siguiente paso es ajustar el sistema y validarlo con video del Metro de Medellín.</p>
+
+      <h3>Equipo a bordo</h3>
+      <p class="prose">Para la prueba en el tren, Turing Robotics diseñó un dispositivo compacto que integra un equipo embebido, una cámara de obturador global inclinada hacia el punto de contacto y un GPS para ubicar cada medición a lo largo de la línea. Se alimenta con la energía del tren mediante una fuente aislada, y sus conexiones de red y alimentación son selladas.</p>
+      <div class="two">
+        <figure class="fig"><img src="img/explosionado.png" alt="Vista explosionada del dispositivo"><figcaption>Vista explosionada: base, equipo embebido, soporte con cámara y tapa.</figcaption></figure>
+        <figure class="fig"><img src="img/interior.png" alt="Interior del dispositivo con la tapa transparente"><figcaption>Interior: la cámara inclinada sale por el frente curvo; el GPS va incrustado en el techo.</figcaption></figure>
+      </div>
+      <div class="two">
+        <figure class="fig"><img src="img/armado_frente.png" alt="Dispositivo armado visto de frente, con la cámara en el frente curvo"><figcaption>Vista frontal: la cámara sale por el frente curvo de la carcasa.</figcaption></figure>
+        <figure class="fig"><img src="img/armado_atras.png" alt="Parte trasera del dispositivo con conectores sellados"><figcaption>Vista trasera: conexiones selladas de red y alimentación.</figcaption></figure>
+      </div>
+      <div class="callout"><span class="label">Alcance</span><p>Es un prototipo para pruebas. Para operación continua en el techo del tren falta incorporar el iluminador IR, el blindaje EMI y la certificación IP65–IP67.</p></div>
+
+
+
+    </section>
+
+    <section id="riesgos">
+      <div class="sec-head"><span class="num">09</span><h2>Riesgos y viabilidad</h2></div>
+      <div class="two">
+        <div class="callout"><span class="label">Viabilidad técnica</span><p>Riesgo <b>medio-bajo</b>: hay antecedentes de cada componente. Los retos son la EMI, la vibración, la iluminación y los falsos positivos.</p></div>
+        <div class="callout"><span class="label">Viabilidad práctica · en elaboración</span><p>Depende de las capacidades del equipo, el acceso a la infraestructura del Metro, el cronograma, el presupuesto y el apoyo institucional.</p></div>
+      </div>
+      <div class="table-scroll">
+        <table class="wide">
+          <thead><tr><th>Riesgo</th><th>Cómo se aborda</th></tr></thead>
+          <tbody>
+            <tr><td><b>Seguridad eléctrica</b> cerca de la alta tensión</td><td>Distancia de aislamiento definida por el Metro; fuente aislada</td></tr>
+            <tr><td><b>Interferencia electromagnética</b></td><td>Blindaje EMI en el equipo final</td></tr>
+            <tr><td><b>Vibración y desalineación</b></td><td>Soporte rígido antivibración; obturador global y exposición corta</td></tr>
+            <tr><td><b>Clima y suciedad del lente</b></td><td>Carcasa IP65–IP67 y parasol</td></tr>
+            <tr><td><b>Falsos positivos</b> (sol y reflejos)</td><td>Iluminación IR propia y clasificador que filtra eventos</td></tr>
+            <tr><td><b>Acceso limitado al tren</b></td><td>Algoritmo desarrollado en el banco de pruebas antes del piloto</td></tr>
+            <tr><td><b>Escasez de datos reales</b></td><td>Datos propios del piloto con el Metro</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="sec-head"><span class="num">10</span><h2>Contacto</h2></div>
+      <div class="callout">
+        <span class="label">Turing Robotics · Universidad EIA</span>
+        <p><b>Manuel José Ortiz Camacho</b></p>
+        <p>manuel.ortiz@turingrobotics.co</p>
+        <p>manuel.ortiz@eia.edu.co</p>
+        <p class="note">Para ampliar la información técnica, ver el sistema en funcionamiento o acordar la fase de ajuste y validación.</p>
+      </div>
+      <p class="note">Este documento contiene información confidencial de Turing Robotics. Su contenido se comparte con el Metro de Medellín para evaluar la prueba piloto y no debe distribuirse sin autorización.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="inner">
+    <img src="img/logo.svg" alt="Turing Robotics">
+    <span>Documento confidencial preparado por Turing Robotics y la Universidad EIA para el Metro de Medellín · Diciembre 2026 · No distribuir sin autorización</span>
+  </div>
+</footer>
+
+</body>
+</html>
