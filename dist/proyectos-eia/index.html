@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mechatronics Engineering Projects · Universidad EIA</title>
+<meta name="description" content="Projects developed by Mechatronics Engineering students at Universidad EIA (Colombia): AGV2AMR, SCARA robots for PCB assembly, and the EIAbotics robotics team.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">Mechatronics Engineering · Universidad EIA</a>
+    <nav>
+      <a href="#agv2amr">AGV2AMR</a>
+      <a href="#industrial">Industrial Robotics</a>
+      <a href="#eiabotics">EIAbotics</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="top wrap" id="top">
+  <p class="eyebrow">Universidad EIA · Colombia · Mechatronics Engineering</p>
+  <h1>Projects</h1>
+  <p class="intro">Projects developed by students of the Mechatronics Engineering program at Universidad EIA, Colombia.</p>
+  <ol class="index">
+    <li><a href="#agv2amr"><span>01</span><b>AGV2AMR</b><em>Mobile robotics</em></a></li>
+    <li><a href="#industrial"><span>02</span><b>SCARA robots and simulation</b><em>Industrial robotics</em></a></li>
+    <li><a href="#eiabotics"><span>03</span><b>EIAbotics</b><em>Robotics team · VEX U</em></a></li>
+  </ol>
+</section>
+
+<!-- 01 AGV2AMR -->
+<section class="project" id="agv2amr">
+  <div class="wrap">
+    <header class="p-head">
+      <p class="eyebrow">01 · Mobile robotics</p>
+      <h2>AGV2AMR</h2>
+    </header>
+
+    <div class="cols">
+      <div class="text">
+        <p>This project converts an AGV (Automated Guided Vehicle) into an AMR (Autonomous Mobile Robot). The vehicle's low-level control systems were upgraded, and additional sensors were integrated to improve its perception of the environment and allow it to make decisions on its own.</p>
+      </div>
+      <dl class="specs">
+        <dt>Sensors</dt><dd>LiDAR, wheel encoders</dd>
+        <dt>Computing</dt><dd>NVIDIA Jetson Nano</dd>
+        <dt>Platform</dt><dd>Chassis with mecanum wheels</dd>
+        <dt>Work done</dt><dd>Low-level control upgrade and sensor integration</dd>
+      </dl>
+    </div>
+
+    <h3 class="label">Videos</h3>
+    <div class="videos big">
+      <figure><video controls muted loop playsinline preload="none" poster="video/agv-autonomo.jpg"><source src="video/agv-autonomo.mp4" type="video/mp4"></video><figcaption>Driving through campus hallways.</figcaption></figure>
+      <figure><video controls muted loop playsinline preload="none" poster="video/agv-carga.jpg"><source src="video/agv-carga.mp4" type="video/mp4"></video><figcaption>Moving with a load.</figcaption></figure>
+    </div>
+
+    <h3 class="label">Photos</h3>
+    <div class="photos">
+      <figure class="w2"><img src="img/agv-carga.jpg" alt="AGV carrying weight plates" loading="lazy"><figcaption>Load test.</figcaption></figure>
+      <figure><img src="img/agv-equipo.jpg" alt="Student next to the platform in the lab" loading="lazy"><figcaption>Platform in the lab.</figcaption></figure>
+      <figure><img src="img/agv-pasillo.jpg" alt="Robot in a campus hallway" loading="lazy"><figcaption>Hallway test.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 02 INDUSTRIAL ROBOTICS -->
+<section class="project alt" id="industrial">
+  <div class="wrap">
+    <header class="p-head">
+      <p class="eyebrow">02 · Industrial robotics</p>
+      <h2>SCARA Robots for PCB Assembly</h2>
+    </header>
+
+    <div class="cols">
+      <div class="text">
+        <p>In the Industrial Robotics course, students develop their own SCARA robot for an industrial task. This time, the task was a PCB assembly line.</p>
+        <p>Students also build robot models in simulation and control them using different methods, including reactive and teleoperated control.</p>
+      </div>
+      <dl class="specs">
+        <dt>Robot type</dt><dd>SCARA</dd>
+        <dt>Application</dt><dd>PCB assembly line</dd>
+        <dt>Simulation</dt><dd>Gazebo</dd>
+        <dt>Control methods</dt><dd>Reactive and teleoperated</dd>
+      </dl>
+    </div>
+
+    <h3 class="label">Videos</h3>
+    <div class="videos">
+      <figure><video controls muted loop playsinline preload="none" poster="video/scara-linea.jpg"><source src="video/scara-linea.mp4" type="video/mp4"></video><figcaption>PCB assembly station.</figcaption></figure>
+      <figure><video controls muted loop playsinline preload="none" poster="video/scara-v2.jpg"><source src="video/scara-v2.mp4" type="video/mp4"></video><figcaption>SCARA robot in operation.</figcaption></figure>
+      <figure><video controls muted loop playsinline preload="none" poster="video/scara-detalle.jpg"><source src="video/scara-detalle.mp4" type="video/mp4"></video><figcaption>End effector close-up.</figcaption></figure>
+      <figure><video controls muted loop playsinline preload="none" poster="video/scara-pcb.jpg"><source src="video/scara-pcb.mp4" type="video/mp4"></video><figcaption>Working on the PCB.</figcaption></figure>
+      <figure><video controls muted loop playsinline preload="none" poster="video/teleoperacion.jpg"><source src="video/teleoperacion.mp4" type="video/mp4"></video><figcaption>Teleoperating a simulated robot.</figcaption></figure>
+    </div>
+
+    <h3 class="label">Photos</h3>
+    <div class="photos">
+      <figure><img src="img/scara-pcb.jpg" alt="SCARA robot over a grid base with a PCB" loading="lazy"><figcaption>SCARA robot and work area.</figcaption></figure>
+      <figure><img src="img/scara-v2.jpg" alt="SCARA robot with a black frame" loading="lazy"><figcaption>SCARA robot built by another team in the course.</figcaption></figure>
+      <figure><img src="img/scara-control.jpg" alt="Control interface of the SCARA robot" loading="lazy"><figcaption>Robot control interface.</figcaption></figure>
+      <figure><img src="img/sim-gazebo.jpg" alt="Mobile robot simulated in Gazebo" loading="lazy"><figcaption>Mobile robot in simulation (Gazebo).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 03 EIABOTICS -->
+<section class="project" id="eiabotics">
+  <div class="wrap">
+    <header class="p-head">
+      <p class="eyebrow">03 · Robotics team</p>
+      <h2>EIAbotics</h2>
+    </header>
+
+    <div class="cols">
+      <div class="text">
+        <p>EIAbotics is the robotics team of Universidad EIA. It is made up of 14 Mechatronics Engineering students who compete in the VEX U university category.</p>
+        <p>The team has been national champion for three consecutive years and has represented Colombia at three editions of the VEX U Robotics World Championship. In the 2024–2025 season, it took part in the 3rd International Championship of the Northern Border (Campeonato Internacional de la Frontera Norte) in Mexico, where it received the Excellence Award.</p>
+        <p>The team is currently preparing for the 2026–2027 season, <i>Override</i>.</p>
+      </div>
+      <dl class="specs">
+        <dt>Members</dt><dd>14 Mechatronics Engineering students</dd>
+        <dt>Category</dt><dd>VEX U (university)</dd>
+        <dt>National championship</dt><dd>Champion, three consecutive years</dd>
+        <dt>World championship</dt><dd>Three appearances at the VEX U Robotics World Championship</dd>
+        <dt>2024–2025</dt><dd>Excellence Award, 3rd International Championship of the Northern Border (Mexico)</dd>
+      </dl>
+    </div>
+
+    <h3 class="label">Photos</h3>
+    <div class="photos">
+      <figure class="w2"><img src="img/vex-equipo.jpg" alt="EIAbotics members with their robots at Universidad EIA" loading="lazy"><figcaption>Team members.</figcaption></figure>
+      <figure><img src="img/vex-trofeos.jpg" alt="Excellence Award and Tournament Finalists trophies, 2024–2025" loading="lazy"><figcaption>Awards, 2024–2025 season.</figcaption></figure>
+      <figure><img src="img/vex-cancha.jpg" alt="Team members on the High Stakes field" loading="lazy"><figcaption>Competition, <i>High Stakes</i> season.</figcaption></figure>
+      <figure><img src="img/vex-robot.jpg" alt="The team's robot on the field" loading="lazy"><figcaption>The team's robot in competition.</figcaption></figure>
+      <figure><img src="img/vex-mundial.jpg" alt="Stage of the VEX Robotics World Championship 2026" loading="lazy"><figcaption>VEX Robotics World Championship 2026.</figcaption></figure>
+      <figure><img src="img/vex-bandera.jpg" alt="The team holding the EIAbotics flag at the airport" loading="lazy"><figcaption>Traveling to the World Championship.</figcaption></figure>
+      <figure><img src="img/vex-evento.jpg" alt="Team members at a VEX IQ event" loading="lazy"><figcaption>VEX IQ event.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Mechatronics Engineering · Universidad EIA, Colombia</p>
+  </div>
+</footer>
+
+<div class="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
+
+<script src="main.js"></script>
+</body>
+</html>
