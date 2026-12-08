@@ -29,7 +29,7 @@ a{color:inherit}
 .eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent)}
 h1{font-size:clamp(2rem,4vw,2.9rem);line-height:1.15;letter-spacing:-.02em;margin:10px 0 12px}
 .intro{font-size:1.1rem;color:var(--ink-2);max-width:62ch}
-.index{list-style:none;margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.index{list-style:none;margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .index a{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;transition:border-color .2s}
 .index a:hover{border-color:var(--accent)}
 .index span{grid-row:span 2;font-weight:700;color:var(--accent);font-size:.9rem;padding-top:2px}
@@ -57,6 +57,12 @@ figcaption{font-size:.88rem;color:var(--ink-2);margin-top:8px}
 
 .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .videos.big{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.videos.mixed{grid-template-columns:1fr 2.4fr;align-items:start}
+.videos .landscape video{aspect-ratio:16/9}
+.videos.mixed video{max-height:520px}
+.photos.racing img{height:460px}
+.ext{color:var(--accent);font-weight:600;text-decoration:none}
+.ext:hover{text-decoration:underline}
 
 .photos img{height:220px;border-radius:var(--radius);background:#d9dee6;cursor:zoom-in}
 .photos .w2{grid-column:span 2}
@@ -76,6 +82,9 @@ figcaption{font-size:.88rem;color:var(--ink-2);margin-top:8px}
   .index{grid-template-columns:1fr}
   .cols{grid-template-columns:1fr;gap:28px}
   .photos{grid-template-columns:1fr 1fr}
+  .videos.mixed{grid-template-columns:1fr}
+  .videos.mixed figure:first-child video{max-width:360px}
+  .photos.racing img{height:340px}
   .project{padding:60px 0}
 }
 @media (max-width:520px){
